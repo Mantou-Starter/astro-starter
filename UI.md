@@ -13,7 +13,7 @@ src/components/ui
       ↓
 src/components/bearnie
       ↓
-src/styles/bearnie.css
+src/styles/tokens.stylex.ts
 ```
 
 ### Bearnie layer
@@ -47,11 +47,11 @@ These components compose `@/components/ui`. They must not reach directly into `@
 1. Check Bearnie before building a new primitive.
 2. Do not write a custom button, input, dialog, tabs, sheet, menu, tooltip, card, badge, table, etc. when Bearnie already provides it.
 3. Pages should mainly compose site/feature components.
-4. Prefer semantic tokens: `bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`.
+4. Prefer semantic tokens from `src/styles/tokens.stylex.ts` (`colors.background`, `colors.foreground`, `colors.mutedForeground`, `colors.border`, `colors.primary`).
 5. Avoid arbitrary hex colors and one-off radius values in site components.
 6. Accessibility behavior belongs in the primitive layer.
 7. Business/product behavior belongs in site/feature components.
-8. Use `cn()` from `@/utils/cn` for class composition.
+8. Use `sx()` from `@/utils/sx` for StyleX attribute composition in `.astro` files, and `xstyle` props for style overrides.
 9. Keep `@/components/ui` small and intentional; do not export all Bearnie components automatically.
 10. Run `npm run ui:diff` before updating vendor primitives that have local changes.
 
@@ -68,21 +68,14 @@ After `npm run ui:add -- <component>`, export the required primitives from `src/
 
 ## Theme
 
-Bearnie's default neutral semantic theme lives at:
+Semantic design tokens and themes live at:
 
 ```text
-src/styles/bearnie.css
+src/styles/tokens.stylex.ts
+src/styles/themes.stylex.ts
 ```
 
-It is imported by `src/styles/global.css` after Tailwind.
-
-To switch theme:
-
-```bash
-npx bearnie add styles-slate-blue --overwrite
-```
-
-Review and commit the theme change like any other design-system change.
+Base CSS reset lives in `src/styles/global.css` (`@layer reset`), imported by `src/layouts/BaseLayout.astro`. StyleX atomic CSS is compiled and injected automatically by `@stylexjs/unplugin` with `useCSSLayers: { before: ['reset'] }`.
 
 ## Impeccable
 

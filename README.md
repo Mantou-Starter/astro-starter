@@ -27,7 +27,7 @@ https://github.com/mattpocock/skills
 
 - Astro 7
 - Cloudflare Workers
-- Tailwind CSS 4
+- StyleX (`@stylexjs/stylex` + `@stylexjs/unplugin`)
 - npm
 - Bearnie UI primitives
 - Impeccable design workflow

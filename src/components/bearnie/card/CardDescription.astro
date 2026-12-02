@@ -1,8 +1,14 @@
 ---
-import { cn } from "@/utils/cn";
-import type { HTMLAttributes } from "astro/types";
-export interface Props extends HTMLAttributes<"div"> {}
-const { class: className, ...props } = Astro.props;
-const classes = cn("text-muted-foreground text-sm", className);
+import type { HTMLAttributes } from 'astro/types';
+import { sx, type StyleProp } from '@/utils/sx';
+import { cardStyles } from './Card.styles';
+
+export interface Props extends HTMLAttributes<'div'> {
+  xstyle?: StyleProp;
+}
+
+const { xstyle, class: className, ...props } = Astro.props;
+const attrs = sx([cardStyles.description, xstyle], className);
 ---
-<div class={classes} data-slot="card-description" {...props}><slot /></div>
+
+<div {...attrs} data-slot="card-description" {...props}><slot /></div>

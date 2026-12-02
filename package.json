@@ -25,19 +25,19 @@
   "dependencies": {
     "@astrojs/cloudflare": "^14.3.1",
     "@astrojs/partytown": "^2.1.7",
-    "@tailwindcss/vite": "^4.3.3",
+    "@stylexjs/stylex": "^0.19.2",
     "astro": "^7.3.3",
     "astro-seo": "^1.2.0",
     "clsx": "^2.1.1",
-    "sitemap": "^9.0.1",
-    "tailwind-merge": "^3.6.0",
-    "tailwindcss": "^4.3.3"
+    "sitemap": "^9.0.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
+    "@stylexjs/unplugin": "^0.19.2",
     "bearnie": "^0.3.2",
     "impeccable": "^4.1.0",
     "typescript": "^7.0.2",
+    "unplugin": "^2.3.11",
     "wrangler": "^4.135.0"
   }
 }

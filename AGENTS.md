@@ -67,7 +67,7 @@ Project MCP configuration:
 
 - Astro 7
 - Cloudflare Workers via `@astrojs/cloudflare`
-- Tailwind CSS 4
+- StyleX (`@stylexjs/stylex` + `@stylexjs/unplugin`)
 - npm
 - Bearnie as source-owned UI primitives
 - Impeccable for frontend design quality
@@ -108,7 +108,7 @@ src/components/ui
       ↓
 src/components/bearnie
       ↓
-src/styles/bearnie.css
+src/styles/tokens.stylex.ts
 ```
 
 - Application code imports reusable primitives from `@/components/ui`.

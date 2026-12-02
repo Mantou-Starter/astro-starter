@@ -1,6 +1,8 @@
 ---
 import { SEO } from 'astro-seo';
 import GoogleTag from '../components/GoogleTag.astro';
+import { sx } from '@/utils/sx';
+import { baseLayoutStyles } from './BaseLayout.styles';
 import '../styles/global.css';
 
 interface Props {
@@ -21,6 +23,7 @@ const {
   jsonLd,
 } = Astro.props;
 
+const isDev = import.meta.env.DEV;
 const siteName = import.meta.env.PUBLIC_SITE_NAME ?? 'Astro Starter';
 const site = Astro.site ?? new URL('https://example.com');
 const canonicalUrl = canonical
@@ -69,6 +72,15 @@ const structuredData =
 
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 
+    {isDev && (
+      <>
+        <link rel="stylesheet" href="/virtual:stylex.css" />
+        <script>
+          import('virtual:stylex:runtime');
+        </script>
+      </>
+    )}
+
     <script
       type="application/ld+json"
       is:inline
@@ -78,7 +90,7 @@ const structuredData =
     <GoogleTag />
     <slot name="head" />
   </head>
-  <body class="min-h-screen bg-white text-neutral-950 antialiased">
+  <body {...sx(baseLayoutStyles.body)}>
     <slot />
   </body>
 </html>

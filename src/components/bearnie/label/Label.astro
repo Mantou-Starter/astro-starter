@@ -1,11 +1,19 @@
 ---
-import { cn } from "@/utils/cn";
-import type { HTMLAttributes } from "astro/types";
-export interface Props extends HTMLAttributes<"label"> { for?: string; required?: boolean; }
-const { for: htmlFor, required = false, class: className, ...props } = Astro.props;
-const classes = cn("text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70", className);
+import type { HTMLAttributes } from 'astro/types';
+import { sx, type StyleProp } from '@/utils/sx';
+import { labelStyles } from './Label.styles';
+
+export interface Props extends HTMLAttributes<'label'> {
+  for?: string;
+  required?: boolean;
+  xstyle?: StyleProp;
+}
+
+const { for: htmlFor, required = false, xstyle, class: className, ...props } = Astro.props;
+const attrs = sx([labelStyles.label, xstyle], className);
 ---
-<label for={htmlFor} class={classes} {...props}>
+
+<label for={htmlFor} {...attrs} {...props}>
   <slot />
-  {required && <span class="text-destructive ml-1">*</span>}
+  {required && <span {...sx(labelStyles.required)}>*</span>}
 </label>
