@@ -13,10 +13,6 @@
     "check": "astro check",
     "cf-typegen": "wrangler types",
     "deploy": "astro build && wrangler deploy",
-    "ui:list": "bearnie list",
-    "ui:add": "bearnie add",
-    "ui:diff": "bearnie diff",
-    "ui:update": "bearnie update",
     "design:install": "impeccable install -y --providers=antigravity --scope=project",
     "design:update": "impeccable update",
     "design:check": "impeccable check",
@@ -34,7 +30,6 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@stylexjs/unplugin": "^0.19.2",
-    "bearnie": "^0.3.2",
     "impeccable": "^4.1.0",
     "typescript": "^7.0.2",
     "unplugin": "^2.3.11",

@@ -61,7 +61,6 @@ Project MCP configuration:
 
 - Root config: `.mcp.json`
 - Astro Docs: https://mcp.docs.astro.build/mcp
-- Bearnie MCP: `npx @bearnie/mcp`
 
 ## Project stack
 
@@ -69,7 +68,7 @@ Project MCP configuration:
 - Cloudflare Workers via `@astrojs/cloudflare`
 - StyleX (`@stylexjs/stylex` + `@stylexjs/unplugin`)
 - npm
-- Bearnie as source-owned UI primitives
+- Source-owned UI primitives in `src/components/ui`
 - Impeccable for frontend design quality
 - Matt Pocock alignment/spec/review skills
 - `astro-seo`
@@ -106,14 +105,10 @@ src/components/site
       ↓
 src/components/ui
       ↓
-src/components/bearnie
-      ↓
 src/styles/tokens.stylex.ts
 ```
 
 - Application code imports reusable primitives from `@/components/ui`.
-- Do not import Bearnie directly from pages/features/site components.
-- Check Bearnie before creating a new primitive.
 - Read `UI.md` before reusable UI work.
 - Use Impeccable for substantial design judgement.
 

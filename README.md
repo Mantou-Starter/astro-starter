@@ -29,10 +29,10 @@ https://github.com/mattpocock/skills
 - Cloudflare Workers
 - StyleX (`@stylexjs/stylex` + `@stylexjs/unplugin`)
 - npm
-- Bearnie UI primitives
+- Source-owned UI primitives (`src/components/ui`)
 - Impeccable design workflow
 - Matt Pocock intent/spec/TDD/review skills
-- Astro Docs MCP + Bearnie MCP
+- Astro Docs MCP
 - runtime sitemap
 - SEO + Google Tag
 
@@ -84,14 +84,13 @@ src/components/site
           ↓
 src/components/ui
           ↓
-src/components/bearnie
+src/styles/tokens.stylex.ts
 ```
 
 ## MCP
 
 ```text
 astro-docs  → https://mcp.docs.astro.build/mcp
-bearnie     → npx @bearnie/mcp
 ```
 
 ## Start
@@ -109,11 +108,6 @@ npm run check
 npm run build
 npm run deploy
 
-npm run ui:list
-npm run ui:add -- dialog tabs tooltip
-npm run ui:diff
-npm run ui:update
-
 npm run design:install
 npm run design:check
 npm run design:update
@@ -129,7 +123,6 @@ npm run ui:add -- dialog tabs tooltip
 For one-off local binaries, `npx` is also fine:
 
 ```bash
-npx bearnie add styles-slate-blue --overwrite
 npx impeccable detect src/components/site/Hero.astro
 ```
 
@@ -154,7 +147,6 @@ AGENTS.md
 │   └── code-review/
 └── references/
     ├── astro-ai.md
-    ├── bearnie-mcp.md
     ├── impeccable.md
     └── matt-pocock-skills.md
 ```
